@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Onay Qos">
+  <rect width="1024" height="1024" fill="#EC3013"/>
+  <g fill="#F0F0F0">
+    <rect x="265" y="263" width="38" height="212"/>
+    <rect x="333.5" y="263" width="38" height="212"/>
+    <rect x="402" y="263" width="38" height="212"/>
+    <rect x="265" y="475" width="175" height="52"/>
+    <rect x="322.5" y="527" width="60" height="231"/>
+    <rect x="561" y="283" width="197" height="62"/>
+    <rect x="561" y="480" width="197" height="62"/>
+    <rect x="561" y="678" width="123" height="62" opacity="0.5"/>
+  </g>
+</svg>

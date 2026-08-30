@@ -1,0 +1,135 @@
+/* Токены из DesignSystem.swift. Каждое значение ниже — литерал из макета,
+   поэтому перенастройка одного экрана не уводит его тихо от другого. */
+
+:root {
+  /* --- Метрика --- */
+  --radius: 0px;          /* макет не скругляет углов вообще */
+  --screen-pad: 20px;     /* padding обёртки контента */
+  --content-top: 20px;
+  --section-pad: 22px;    /* отступ секции до её линейки */
+  --section-gap: 22px;    /* и после неё */
+  --rule-w: 2px;
+  --kicker-gap: 16px;
+  --macro-gap: 20px;
+  --row-pad: 14px;
+  --row-gap: 12px;
+  --badge: 36px;
+  --send-btn: 30px;
+  --tile-gap: 8px;
+  --bar-cal: 8px;
+  --bar-macro: 4px;
+  --tabbar-h: 52px;
+
+  /* Высота экранной клавиатуры там, где браузер не уменьшает вьюпорт сам.
+     Ставится из lib/useKeyboardInset.js, по умолчанию ноль. */
+  --kb: 0px;
+
+  /* --- Безопасные зоны --- */
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+
+  /* --- Светлая палитра (база) --- */
+  --bg: #ffffff;
+  --ink: 0, 0, 0;                 /* чернила, из которых собраны роли */
+  --label: rgb(var(--ink));
+  --label-2: rgba(var(--ink), 0.6);
+  --label-3: rgba(var(--ink), 0.3);
+  --label-4: rgba(var(--ink), 0.18);
+
+  /* Две толщины линии, которыми рисует макет. Единственное, что нельзя было
+     просто инвертировать: «чернила на 40 %» выбраны против белой бумаги, а
+     светлое на тёмном растекается, и те же 40 % из тихого серого разделителя
+     становятся яркой полосой. Тёмные значения подобраны по весу, а не по числу. */
+  --rule: rgba(var(--ink), 0.40);
+  --hairline: rgba(var(--ink), 0.15);
+
+  /* Плоская подложка вместо Liquid Glass: backdrop-filter на каждом теге —
+     главная причина рывков при скролле в мобильных браузерах. */
+  --fill: rgba(var(--ink), 0.06);
+  --fill-strong: rgba(var(--ink), 0.10);
+
+  /* Поверхность нижних панелей — композера и таб-бара. Непрозрачная, а не
+     полупрозрачная с блюром: контент под ними не проезжает (у .app две строки
+     сетки, и прокручивается только верхняя), поэтому размывать там нечего.
+     Полупрозрачность в таком месте не даёт ничего, кроме двух соседних слоёв
+     backdrop-filter, которые на реальном GPU расходятся по тону, — из-за чего
+     панели и читались как две разные полосы. */
+  --bar: #ffffff;
+
+  --accent: #ec3013;
+  --on-accent: #f0f0f0;
+
+  /* Системные цвета, а не смешанные вручную: они несут собственные светлый и
+     тёмный варианты и собственные гарантии контраста — важнее всего там, где
+     цвет это полоска в 4px. */
+  --macro-protein-color: #007aff;
+  --macro-fat-color: #ff9500;
+  --macro-carbs-color: #34c759;
+
+  --tap: rgba(var(--ink), 0.08);   /* подсветка нажатия */
+}
+
+/* Системная тема. Не трогаем, если пользователь выбрал светлую явно. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #000000;
+    --ink: 255, 255, 255;
+    --rule: rgba(var(--ink), 0.26);
+    --hairline: rgba(var(--ink), 0.12);
+    --fill: rgba(var(--ink), 0.10);
+    --fill-strong: rgba(var(--ink), 0.16);
+    /* Ровно то, во что складывалась прежняя полупрозрачная подложка на чёрном,
+       так что вид панелей не поменялся — поменялось только то, как он получен. */
+    --bar: #100f0f;
+    --accent: #ff563c;
+    --macro-protein-color: #0a84ff;
+    --macro-fat-color: #ff9f0a;
+    --macro-carbs-color: #30d158;
+    --tap: rgba(var(--ink), 0.12);
+  }
+}
+
+/* Явный выбор перекрывает систему в обе стороны. */
+:root[data-theme='dark'] {
+  --bg: #000000;
+  --ink: 255, 255, 255;
+  --rule: rgba(var(--ink), 0.26);
+  --hairline: rgba(var(--ink), 0.12);
+  --fill: rgba(var(--ink), 0.10);
+  --fill-strong: rgba(var(--ink), 0.16);
+  --bar: #100f0f;
+  --accent: #ff563c;
+  --macro-protein-color: #0a84ff;
+  --macro-fat-color: #ff9f0a;
+  --macro-carbs-color: #30d158;
+  --tap: rgba(var(--ink), 0.12);
+}
+
+/* --- Тип ---
+   Литеральные кегли из макета, переведённые в rem: при стандартном размере
+   текста рендерятся ровно как нарисовано, а настройка размера шрифта в браузере
+   их масштабирует — то же, что делал @ScaledMetric в оригинале. */
+.t10 { font-size: 0.625rem }
+.t11 { font-size: 0.6875rem }
+.t12 { font-size: 0.75rem }
+.t13 { font-size: 0.8125rem }
+.t14 { font-size: 0.875rem }
+.t15 { font-size: 0.9375rem }
+.t16 { font-size: 1rem }
+.t17 { font-size: 1.0625rem }
+.t18 { font-size: 1.125rem }
+.t22 { font-size: 1.375rem }
+.t32 { font-size: 2rem }
+.t44 { font-size: 2.75rem }
+
+.w-regular  { font-weight: 400 }
+.w-medium   { font-weight: 500 }
+.w-semibold { font-weight: 600 }
+.w-bold     { font-weight: 700 }
+
+.c-1 { color: var(--label) }
+.c-2 { color: var(--label-2) }
+.c-3 { color: var(--label-3) }
+.c-accent { color: var(--accent) }
